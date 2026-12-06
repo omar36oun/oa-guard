@@ -1,0 +1,8 @@
+# local data and generated files
+*.log
+logs/
+reports/
+*.ico
+Thumbs.db
+.vs/
+*.tmp
