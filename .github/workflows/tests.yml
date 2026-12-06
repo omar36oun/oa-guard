@@ -1,0 +1,12 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  oa-guard:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests (no real maintenance command is run)
+        shell: powershell
+        run: powershell -STA -NoProfile -ExecutionPolicy RemoteSigned -File tests\Invoke-Tests.ps1
