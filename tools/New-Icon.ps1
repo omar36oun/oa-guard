@@ -1,4 +1,6 @@
-# Run once to generate OAGuard.ico on the Desktop
+# Generates the OA Guard icon. The program does not need it; it is only for a shortcut.
+#   powershell -NoProfile -File tools\New-Icon.ps1 -Path .\OAGuard.ico
+param([string]$Path = (Join-Path (Get-Location) 'OAGuard.ico'))
 Add-Type -AssemblyName System.Drawing
 
 function Save-Icon($bmp, $path) {
@@ -56,7 +58,7 @@ $sf.LineAlignment = "Center"
 $g.DrawString("OA", $font, $brush, 128, 128, $sf)
 $g.Dispose()
 
-$iconPath = "$env:USERPROFILE\Desktop\OAGuard.ico"
+$iconPath = $Path
 Save-Icon $bmp $iconPath
 $bmp.Dispose()
 Write-Host "Icon saved to: $iconPath" -ForegroundColor Cyan
