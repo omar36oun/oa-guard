@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: build status badge, a short technical highlights section and a third-party statement.
+- `docs/SAFETY.md`: documents what happens when elevation uses a different administrator account.
+
 ## 4.1 (first public version)
 
 A review of 4.0 found the problems below. This version fixes them.

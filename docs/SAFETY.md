@@ -37,6 +37,7 @@ OA Guard starts as a normal user. Each command declares whether it needs adminis
 ## Known limits
 
 - The script is not code-signed.
+- If Windows asks for a different administrator account when you restart as administrator, the elevated copy runs as that account. Its TEMP folder, Desktop and `%LOCALAPPDATA%` are that account's, so "Clear user TEMP" clears that account's temporary files and the reports are saved to its Desktop, not yours.
 - A process started by OA Guard is killed (with its child processes) when you press Stop or close the window, but a command that has already changed something is not rolled back.
 - Output is shown as the tools print it; it is not interpreted. A tool that reports success with a zero exit code is shown as success.
 - The log records command names and results, never their output. Reports you save may contain your computer name.
